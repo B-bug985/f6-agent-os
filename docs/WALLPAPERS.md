@@ -8,7 +8,7 @@
 
 **图片不随仓库分发，也不在 Release 包中。** 原因：这些插画的版权属于各位画师/原作者，公开再分发不合适。
 
-`scripts/fetch_wallpapers.py` 可以按 `scripts/wallpapers.txt` 的清单，从 SomeACG 的公开图源镜像抓取、裁成 960×288 并放到 `f6app/wallpapers/acg-*.jpg`。抓取清单是项目维护者从 SomeACG 横屏图源里人工筛选过的 100 张（排除了明显不适合作为壁纸的图）。
+`scripts/fetch_wallpapers.py` 会按 `scripts/wallpapers.txt` 的清单，从 SomeACG 的公开图源镜像抓取、裁成 960×288，并按下面的文件名保存为 `f6app/wallpapers/acg-NNN-*.jpg`。清单是项目维护者从 SomeACG 横屏图源里人工筛选过的 100 张（排除了明显不适合作为壁纸的图）。
 
 - 来源站点：**SomeACG** <https://www.someacg.top/>
 - 使用的公开镜像：`edgeone-pic-api` <https://github.com/Elvish064/edgeone-pic-api>（演示站 <https://pic.elvish.me/pc>），其横屏图库均标注来源于 SomeACG；原作品来自 Pixiv。
@@ -20,11 +20,11 @@ pip install requests Pillow
 python scripts/fetch_wallpapers.py
 # 只抓前 10 张测试
 python scripts/fetch_wallpapers.py --limit 10
-# 推到设备（保留已有图片）
+# 推到设备（保留已有图片；仓库自带的 starter 不受影响）
 adb push f6app/wallpapers/. /userdata/f6app/wallpapers/
 ```
 
-抓完后在设备上打开 **工具箱 → 背景 → 进入图库**，会自动刷新。
+抓完后在设备上打开 **工具箱 → 背景 → 进入图库**，会自动刷新。设备上已有 `acg-01-*` 旧命名时，抓取脚本会新增 `acg-001-*` 一套；如不想重复，可先自行清理旧文件。
 
 > 请仅用于个人、非商业的壁纸用途；遵守 SomeACG / Pixiv 的条款，不要重新分发这些图片。若你是画师/权利人并希望移除清单中的某张，请提 Issue。
 
@@ -32,31 +32,31 @@ adb push f6app/wallpapers/. /userdata/f6app/wallpapers/
 
 把任意 jpg/jpeg/png 放进设备 `/userdata/f6app/wallpapers/`，再进「工具箱 → 背景 → 进入图库」即可。建议先裁成或选择 960×288 附近的横图；其它比例会按居中裁切显示。图片会叠加一层 42% 暖纸白薄纱，保证前景文字可读。
 
-## 100 张清单对照（文件 <- 抓取到的原文件名）
+## 100 张清单对照（脚本输出文件名 ← 抓取到的原文件名）
 
 > 文件名前缀（如 `100234583`）通常对应 Pixiv 作品：`https://www.pixiv.net/artworks/<id>`。部分文件是转载命名，ID 不一定能直接对应。
 
 
-- `acg-01-starlight.jpg` ← `100234583_p0.webp`
-- `acg-02-twilight.jpg` ← `100298143_p0.webp`
-- `acg-03-summer.jpg` ← `100846533_p0.webp`
-- `acg-04-bunnies.jpg` ← `100917024_p0.webp`
-- `acg-05-table.jpg` ← `101274284_p0.webp`
-- `acg-06-parade.jpg` ← `101336707_p0.webp`
-- `acg-07-tower.jpg` ← `104308072_p0.webp`
-- `acg-08-night.jpg` ← `104573348_p0.webp`
-- `acg-09-pink.jpg` ← `115221030_p0.webp`
-- `acg-10-festival.jpg` ← `118303835_p0_scale.webp`
-- `acg-11-lunch.jpg` ← `127860602_p0.webp`
-- `acg-12-fox.jpg` ← `131930070_p0_2.webp`
-- `acg-13-white.jpg` ← `133649865_p0_scale.webp`
-- `acg-14-cozy.jpg` ← `88043187_p0.webp`
-- `acg-15-sunset.jpg` ← `91837671_p0.webp`
-- `acg-16-bluetree.jpg` ← `93139241_p0.webp`
-- `acg-17-mountain.jpg` ← `99601033_p0_2.webp`
-- `acg-18-cat.jpg` ← `80950712_p1.webp`
-- `acg-19-street.jpg` ← `124449221_p0.webp`
-- `acg-20-garden.jpg` ← `124929021_p0.webp`
+- `acg-001-100234583_p0.jpg` ← `100234583_p0.webp`
+- `acg-002-100298143_p0.jpg` ← `100298143_p0.webp`
+- `acg-003-100846533_p0.jpg` ← `100846533_p0.webp`
+- `acg-004-100917024_p0.jpg` ← `100917024_p0.webp`
+- `acg-005-101274284_p0.jpg` ← `101274284_p0.webp`
+- `acg-006-101336707_p0.jpg` ← `101336707_p0.webp`
+- `acg-007-104308072_p0.jpg` ← `104308072_p0.webp`
+- `acg-008-104573348_p0.jpg` ← `104573348_p0.webp`
+- `acg-009-115221030_p0.jpg` ← `115221030_p0.webp`
+- `acg-010-118303835_p0_scale.jpg` ← `118303835_p0_scale.webp`
+- `acg-011-127860602_p0.jpg` ← `127860602_p0.webp`
+- `acg-012-131930070_p0_2.jpg` ← `131930070_p0_2.webp`
+- `acg-013-133649865_p0_scale.jpg` ← `133649865_p0_scale.webp`
+- `acg-014-88043187_p0.jpg` ← `88043187_p0.webp`
+- `acg-015-91837671_p0.jpg` ← `91837671_p0.webp`
+- `acg-016-93139241_p0.jpg` ← `93139241_p0.webp`
+- `acg-017-99601033_p0_2.jpg` ← `99601033_p0_2.webp`
+- `acg-018-80950712_p1.jpg` ← `80950712_p1.webp`
+- `acg-019-124449221_p0.jpg` ← `124449221_p0.webp`
+- `acg-020-124929021_p0.jpg` ← `124929021_p0.webp`
 - `acg-021-101033524.jpg` ← `101033524.webp`
 - `acg-022-101504373.jpg` ← `101504373.webp`
 - `acg-023-102185845.jpg` ← `102185845.webp`

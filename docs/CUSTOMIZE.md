@@ -29,7 +29,7 @@ adb shell 'umask 077; printf %s "sk-你的key" > /userdata/f6app/deepseek_key; c
 
 ```text
 color:#F7F6F1
-image:/userdata/f6app/wallpapers/acg-016-bluetree.jpg
+image:/userdata/f6app/wallpapers/acg-016-93139241_p0.jpg
 ```
 
 要直接改：
