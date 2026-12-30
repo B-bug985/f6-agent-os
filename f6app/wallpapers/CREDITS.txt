@@ -1,0 +1,18 @@
+F6 Agent OS 壁纸说明
+====================
+
+1) 随仓库/Release 附带：starter-01 ~ starter-04
+   本项目用 scripts/make_starter_wallpapers.py 生成的抽象暖色壁纸（MIT）。
+   不包含任何第三方插画。
+
+2) 可选：100 张 SomeACG 横屏壁纸（acg-001 ~ acg-100）
+   图片本身不随仓库/Release 分发。运行：
+       python scripts/fetch_wallpapers.py
+   会按 scripts/wallpapers.txt 的清单，从 SomeACG 的公开图源镜像抓取并裁成 960x288。
+   来源：SomeACG (https://www.someacg.top/)
+   镜像：edgeone-pic-api (https://github.com/Elvish064/edgeone-pic-api, 演示站 https://pic.elvish.me/pc)
+   原作品来自 Pixiv；版权归原作者/画师所有。仅供个人非商业壁纸使用，请勿重新分发图片。
+   清单与原始文件名/作品 ID 对应关系见 docs/WALLPAPERS.md。
+
+3) 自定义图片
+   把 jpg/jpeg/png 放到设备 /userdata/f6app/wallpapers/，在 工具箱 → 背景 → 进入图库 会自动刷新。

@@ -1,0 +1,29 @@
+# Secrets and device-local data — never commit
+f6app/deepseek_key
+f6app/netease_cookies.txt
+f6app/bili_cookies.txt
+f6app/cache/
+f6app/*.log
+f6app/preview_page
+f6app/hide_media_pages
+f6app/ui_background
+
+# Downloaded / generated wallpaper set (copyrighted; use scripts/fetch_wallpapers.py)
+f6app/wallpapers/acg-*.jpg
+f6app/wallpapers/acg-*.jpeg
+f6app/wallpapers/acg-*.png
+
+# Release artifacts and local tooling
+dist/
+release/
+*.zip
+*.tar.gz
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

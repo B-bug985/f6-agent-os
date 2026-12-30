@@ -1,0 +1,12 @@
+# F6 performance override: suppress TRACE/DEBUG/INFO log spam.
+# Original: /oem/logconfig_release.properities (rootLogger = TRACE)
+log4cplus.rootLogger = WARN, rollFileAppender
+
+log4cplus.appender.rollFileAppender = log4cplus::RollingFileAppender
+log4cplus.appender.rollFileAppender.File = /mnt/sdcard/cache/log/roll_file.log
+log4cplus.appender.rollFileAppender.MaxFileSize = 2MB
+log4cplus.appender.rollFileAppender.MaxBackupIndex = 5
+log4cplus.appender.rollFileAppender.CreateDirs = true
+log4cplus.appender.rollFileAppender.ImmediateFlush = false
+log4cplus.appender.rollFileAppender.layout = log4cplus::PatternLayout
+log4cplus.appender.rollFileAppender.layout.ConversionPattern = %D{%Y/%m/%d %H:%M:%S,%Q}[%t] %-5p->%m %n

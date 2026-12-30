@@ -1,0 +1,21 @@
+﻿.pragma library
+var bg = "#F7F6F1"
+var rail = "#F1EFE9"
+var surface = "#FFFFFF"
+var surfaceAlt = "#FBFAF7"
+var border = "#E8E4DA"
+var borderStrong = "#D8D2C5"
+var text = "#1F1E1D"
+var textSecondary = "#5F5D57"
+var textMuted = "#8A877F"
+var accent = "#D97757"
+var accentStrong = "#C2603F"
+var accentSoft = "#F6E9E2"
+var sage = "#6B8F71"
+var amber = "#B7791F"
+var danger = "#B91C1C"
+var userBubble = "#F0EAE0"
+var font = "OPPOSans"
+var fontFallback = "Microsoft YaHei"
+var radiusCard = 16
+var radiusInput = 18

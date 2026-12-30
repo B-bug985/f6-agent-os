@@ -1,0 +1,24 @@
+* text=auto
+
+# Device-side scripts and QML must keep LF so they run on Linux/Android.
+*.sh text eol=lf
+*.qml text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.zig text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.ini text eol=lf
+install/scanpen text eol=lf
+install/debug.sh text eol=lf
+patches/logconfig_release.properities text eol=lf
+
+# Binary assets
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.zip binary
+f6app/media_server binary
+f6app/voice_server binary
